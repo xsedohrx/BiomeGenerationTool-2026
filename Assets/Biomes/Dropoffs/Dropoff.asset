@@ -16,11 +16,11 @@ MonoBehaviour:
   voxelScale: 1
   chunkSize: 16
   maxActiveChunks: 16
-  isoSurfaceThreshold: 0.89
+  isoSurfaceThreshold: 1
   useFlatShading: 0
   baseMaterial: {fileID: 2100000, guid: 9968e3b9d594e9a47b3fa9387fb2d4c7, type: 2}
   worldScale: {x: 100, y: 50, z: 100}
   generateColliders: 1
   fogColor: {r: 0.1, g: 0.2, b: 0.4, a: 0.8}
-  fogDensity: 0.05
+  fogDensity: 0.0896
   causticsIntensity: 0.5

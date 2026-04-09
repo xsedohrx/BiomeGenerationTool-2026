@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   layerName: Seabed
   layerType: 0
-  blendWeight: 0.955
+  blendWeight: 0.801
   enabled: 1
   noiseProfile: {fileID: 11400000, guid: 34dcd969c8d9a5f4880d9c76351ce294, type: 2}
   baseDepth: 1
