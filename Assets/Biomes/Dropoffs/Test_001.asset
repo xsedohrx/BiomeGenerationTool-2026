@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a8b02ef8fc75aaf479cfc9f256aad46e, type: 3}
+  m_Name: Test_001
+  m_EditorClassIdentifier: Assembly-CSharp::POIData_SO
+  poiName: DropoffTreasure
+  category: 0
+  designerNotes: 
+  gizmoColor: {r: 1, g: 0.8, b: 0, a: 1}
+  placementMode: 0
+  manualPosition: {x: 1192.7043, y: 483.64777, z: 2505.696}
+  exclusionRadius: 76.1
+  minDepth: 0.465
+  maxDepth: 0.418
+  snapToSurface: 1
+  surfaceOffset: -5.53
+  flattenArea: 0
+  flattenRadius: 8
+  flattenFalloff: 0.248
+  carveSpace: 1
+  carveRadius: 5
+  prefabOptions:
+  - {fileID: 4815522895514920789, guid: 0725225a1f946b644a654f48a0ce3d4f, type: 3}
+  decorations: []
+  randomiseRotation: 1
+  scaleRange: {x: 0.9, y: 1.1}
+  gameplayTags: []
+  difficultyRating: 1
+  isUnique: 0

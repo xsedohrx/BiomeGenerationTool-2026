@@ -1,0 +1,69 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 238dd35f822520c4da8dcf4e580f1256, type: 3}
+  m_Name: Layer_Dropoff
+  m_EditorClassIdentifier: 
+  layerName: Seabed
+  layerType: 0
+  blendWeight: 0.955
+  enabled: 1
+  noiseProfile: {fileID: 11400000, guid: 34dcd969c8d9a5f4880d9c76351ce294, type: 2}
+  baseDepth: 1
+  heightVariance: 1
+  heightRemap:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: -1
+      value: 0
+      inSlope: 0
+      outSlope: 0.5
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 1
+      value: 1
+      inSlope: 0.5
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  smoothing: 0.083
+  edginess: 1
+  overhangStrength: 0.051
+  overhangScale: 4.12
+  enableCaverns: 0
+  cavernNoiseProfile: {fileID: 0}
+  cavernThreshold: 0.805
+  cavernSize: 8.63
+  cavernVerticalBias: -0.3
+  enableAbyssalDrop: 0
+  abyssalDepth: 0.8
+  abyssalRadius: 40
+  abyssalCenter: {x: 0, y: 0, z: 0}
+  abyssalFalloff: 15
+  enableFloorClamp: 0
+  floorClampDepth: 0.615
+  enableSeabedDetail: 0
+  detailAmplitude: 0.022
+  detailFrequency: 18.9
+  blendMode: 0
+  enableDepthMask: 0
+  depthMaskMin: 0.718
+  depthMaskMax: 0.871
+  depthMaskFalloff: 0.436

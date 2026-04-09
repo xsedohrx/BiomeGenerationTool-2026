@@ -1,0 +1,26 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4680756daaaaaac4f84b00c5ffad5aae, type: 3}
+  m_Name: DropoffPreset
+  m_EditorClassIdentifier: Assembly-CSharp::Biome_SO
+  gridDimensions: {x: 128, y: 64, z: 128}
+  voxelScale: 1
+  chunkSize: 16
+  maxActiveChunks: 16
+  isoSurfaceThreshold: 0.274
+  useFlatShading: 1
+  baseMaterial: {fileID: 2100000, guid: 9968e3b9d594e9a47b3fa9387fb2d4c7, type: 2}
+  worldScale: {x: 100, y: 50, z: 100}
+  generateColliders: 1
+  fogColor: {r: 0.1, g: 0.2, b: 0.4, a: 0.8}
+  fogDensity: 0.05
+  causticsIntensity: 0.5
