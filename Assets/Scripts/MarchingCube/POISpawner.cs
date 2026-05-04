@@ -86,13 +86,14 @@ public class POISpawner : MonoBehaviour
     private void TrySpawnPOI(POIData_SO poi)
     {
         Vector3 spawnPos = Vector3.zero;
+        Vector3 surfaceNormal = Vector3.up;
         bool placed = false;
 
         if (poi.placementMode == POIPlacementMode.Manual)
         {
             spawnPos = poi.manualPosition;
             if (poi.snapToSurface)
-                spawnPos = SnapToSurface(spawnPos, poi.surfaceOffset);
+                spawnPos = SnapToSurface(spawnPos, poi.surfaceOffset, out surfaceNormal);
             placed = true;
         }
         else
@@ -109,7 +110,7 @@ public class POISpawner : MonoBehaviour
                     continue;
 
                 if (poi.snapToSurface)
-                    candidate = SnapToSurface(candidate, poi.surfaceOffset);
+                    candidate = SnapToSurface(candidate, poi.surfaceOffset, out surfaceNormal);
 
                 spawnPos = candidate;
                 placed = true;
@@ -129,11 +130,8 @@ public class POISpawner : MonoBehaviour
         var record = new PlacedPOI { data = poi, position = spawnPos };
         _placedPOIs.Add(record);
 
-        // Update the SO's manual position so density blender can find it
-        poi.manualPosition = spawnPos;
-
         // Instantiate prefab
-        SpawnPrefab(poi, spawnPos);
+        SpawnPrefab(poi, spawnPos, surfaceNormal);
     }
 
     private Vector3 GetRandomCandidatePosition(POIData_SO poi)
@@ -151,12 +149,16 @@ public class POISpawner : MonoBehaviour
         return new Vector3(x, y, z);
     }
 
-    private Vector3 SnapToSurface(Vector3 pos, float offset)
+    private Vector3 SnapToSurface(Vector3 pos, float offset, out Vector3 normal)
     {
+        normal = Vector3.up;
         // Raycast downward from above to find terrain surface
         Ray ray = new Ray(pos + Vector3.up * snapRayDistance * 0.5f, Vector3.down);
         if (Physics.Raycast(ray, out RaycastHit hit, snapRayDistance, terrainLayerMask))
-            return hit.point + Vector3.up * offset;
+        {
+            normal = hit.normal;
+            return hit.point + normal * offset;
+        }
         return pos;
     }
 
@@ -181,7 +183,7 @@ public class POISpawner : MonoBehaviour
         return normalizedY >= poi.minDepth && normalizedY <= poi.maxDepth;
     }
 
-    private void SpawnPrefab(POIData_SO poi, Vector3 position)
+    private void SpawnPrefab(POIData_SO poi, Vector3 position, Vector3 surfaceNormal)
     {
         if (poi.prefabOptions == null || poi.prefabOptions.Length == 0) return;
 
@@ -190,9 +192,10 @@ public class POISpawner : MonoBehaviour
         if (prefab == null) return;
 
         // Rotation
+        Quaternion baseRot = poi.alignToSurfaceNormal ? Quaternion.FromToRotation(Vector3.up, surfaceNormal) : Quaternion.identity;
         Quaternion rotation = poi.randomiseRotation
-            ? Quaternion.Euler(0f, Random.Range(0f, 360f), 0f)
-            : Quaternion.identity;
+            ? baseRot * Quaternion.Euler(0f, Random.Range(0f, 360f), 0f)
+            : baseRot;
 
         // Scale
         float scale = Random.Range(poi.scaleRange.x, poi.scaleRange.y);
@@ -219,11 +222,15 @@ public class POISpawner : MonoBehaviour
         {
             Vector2 rand2D = Random.insideUnitCircle * deco.scatterRadius;
             Vector3 pos = centre + new Vector3(rand2D.x, 0f, rand2D.y);
+            Vector3 norm = Vector3.up;
 
             if (deco.snapToTerrain)
-                pos = SnapToSurface(pos, 0f);
+                pos = SnapToSurface(pos, 0f, out norm);
 
-            GameObject instance = Instantiate(deco.prefab, pos, Quaternion.Euler(0, Random.Range(0f, 360f), 0), transform);
+            Quaternion baseRot = deco.alignToSurfaceNormal ? Quaternion.FromToRotation(Vector3.up, norm) : Quaternion.identity;
+            Quaternion rot = baseRot * Quaternion.Euler(0, Random.Range(0f, 360f), 0);
+
+            GameObject instance = Instantiate(deco.prefab, pos, rot, transform);
             _spawnedObjects.Add(instance);
         }
     }

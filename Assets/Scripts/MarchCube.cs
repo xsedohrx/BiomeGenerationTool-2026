@@ -33,6 +33,11 @@ public class MarchingCube : MonoBehaviour
     /// </summary>
     [HideInInspector] public bool managedByGenerator = false;
 
+    /// <summary>
+    /// Should we generate and attach a mesh collider? Driven by MarchingCubeGenerator when managed.
+    /// </summary>
+    [HideInInspector] public bool generateCollider = true;
+
     // ─────────────────────────────────────────────
     // Inspector — Terrain Properties
     // ─────────────────────────────────────────────
@@ -224,7 +229,15 @@ public class MarchingCube : MonoBehaviour
         injectDensityGrid = null;
         managedByGenerator = false;
 
-        if (meshFilter.sharedMesh != null) meshFilter.sharedMesh.Clear();
+        if (meshFilter.sharedMesh != null)
+        {
+#if UNITY_EDITOR
+            DestroyImmediate(meshFilter.sharedMesh);
+#else
+            Destroy(meshFilter.sharedMesh);
+#endif
+            meshFilter.sharedMesh = null;
+        }
         if (meshCollider.sharedMesh != null) meshCollider.sharedMesh = null;
     }
 
@@ -377,8 +390,24 @@ public class MarchingCube : MonoBehaviour
         mesh.RecalculateNormals();
         mesh.RecalculateBounds();
 
+        if (meshFilter.sharedMesh != null)
+        {
+#if UNITY_EDITOR
+            DestroyImmediate(meshFilter.sharedMesh);
+#else
+            Destroy(meshFilter.sharedMesh);
+#endif
+        }
+
         meshFilter.sharedMesh = mesh;
-        meshCollider.sharedMesh = mesh;
+        if (generateCollider)
+        {
+            meshCollider.sharedMesh = mesh;
+        }
+        else
+        {
+            meshCollider.sharedMesh = null;
+        }
 
         var mr = GetComponent<MeshRenderer>();
         if (mr != null && terrainMaterial != null)
