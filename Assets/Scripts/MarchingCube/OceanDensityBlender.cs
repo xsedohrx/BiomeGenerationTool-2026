@@ -160,8 +160,9 @@ public class OceanDensityBlender : MonoBehaviour
         {
             if (poi == null) continue;
 
-            // Use manualPosition for both modes — POISpawner writes auto-placed
-            // positions back into manualPosition when it resolves placement.
+            // Auto POIs don't have a known position until after the terrain is built
+            if (poi.placementMode == POIPlacementMode.Auto) continue;
+
             Vector3 poiPos = poi.manualPosition;
 
             float dist = Vector2.Distance(

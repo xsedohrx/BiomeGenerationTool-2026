@@ -45,6 +45,9 @@ public class POIData_SO : ScriptableObject
     [Tooltip("Snap POI to terrain surface on placement.")]
     public bool snapToSurface = true;
 
+    [Tooltip("Align the POI's up vector to the terrain's surface normal when snapping.")]
+    public bool alignToSurfaceNormal = false;
+
     [Tooltip("Offset from surface after snap (positive = above terrain).")]
     [Range(-10f, 10f)] public float surfaceOffset = 0.5f;
 
@@ -106,6 +109,7 @@ public class POIDecoration
     [Tooltip("Radius within which to scatter decorations around the POI centre.")]
     [Range(0f, 20f)] public float scatterRadius = 4f;
     public bool snapToTerrain = true;
+    public bool alignToSurfaceNormal = false;
 }
 
 public enum POICategory

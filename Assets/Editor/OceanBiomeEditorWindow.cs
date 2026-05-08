@@ -401,6 +401,11 @@ public class OceanBiomeEditorWindow : EditorWindow
                 }
                 if (GUILayout.Button("✕", GUILayout.Width(22)))
                 {
+                    var element = listProp.GetArrayElementAtIndex(index);
+                    if (element.objectReferenceValue != null)
+                    {
+                        element.objectReferenceValue = null;
+                    }
                     listProp.DeleteArrayElementAtIndex(index);
                     return;
                 }
@@ -604,10 +609,12 @@ public class OceanBiomeEditorWindow : EditorWindow
 
     private void RemoveLayer(SerializedProperty listProp, int index)
     {
+        var element = listProp.GetArrayElementAtIndex(index);
+        if (element.objectReferenceValue != null)
+        {
+            element.objectReferenceValue = null;
+        }
         listProp.DeleteArrayElementAtIndex(index);
-        // Unity requires double-delete for Object references
-        if (index < listProp.arraySize)
-            listProp.DeleteArrayElementAtIndex(index);
     }
 
     private void CreateNewPOIAsset(SerializedProperty listProp)

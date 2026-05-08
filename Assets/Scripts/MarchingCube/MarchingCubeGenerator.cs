@@ -156,6 +156,7 @@ public class MarchingCubeGenerator : MonoBehaviour
         // managedByGenerator must be set FIRST to prevent Start() overwriting the injection
         _localMC.managedByGenerator = true;
         _localMC.IsGenerating = false;
+        _localMC.generateCollider = biomeConfig.generateColliders;
         _localMC.width = s.x;
         _localMC.height = s.y;
         _localMC.depth = s.z;
@@ -217,6 +218,7 @@ public class MarchingCubeGenerator : MonoBehaviour
                         // managedByGenerator must be set FIRST
                         mc.managedByGenerator = true;
                         mc.IsGenerating = false;
+                        mc.generateCollider = biomeConfig.generateColliders;
                         mc.width = w;
                         mc.height = h;
                         mc.depth = d;
